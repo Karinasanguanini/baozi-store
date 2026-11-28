@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baozi Store | Sua loja online</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            color: #333;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        nav {
+            background: #444;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .banner {
+            background: #e9d8c5;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .banner h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 18px;
+        }
+
+        .produtos {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .produtos h2 {
+            margin-bottom: 30px;
+        }
+
+        .lista-produtos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .produto {
+            background: white;
+            padding: 25px;
+            width: 230px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .produto h3 {
+            margin-bottom: 12px;
+        }
+
+        .produto p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .produto .preco {
+            color: #222;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+        
+        .produto .estoque {
+            color: #39834a;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>BAOZI STORE</h1>
+        <p>Tecnologia e praticidade para você!</p>
+    </header>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <section class="banner">
+        <h2>Bem-vindo à Baozi Store!</h2>
+        <p>Encontre produtos incríveis para facilitar seu dia a dia.</p>
+    </section>
+
+   <section class="produtos" id="produtos">
+    <h2>Nossos Produtos</h2>
+
+    <div class="lista-produtos" id="lista-produtos">
+        <p>Carregando produtos...</p>
+    </div>
+</section>
+
+    <footer id="contato">
+        <p>© 2026 Baozi Store - Todos os direitos reservados.</p>
+    </footer>
+
+<script>
+
+    async function carregarProdutos() {
+
+        const lista = document.getElementById("lista-produtos");
+
+        try {
+
+            const resposta = await fetch("/produtos");
+
+            if (!resposta.ok) {
+                throw new Error("Erro ao buscar produtos");
+            }
+
+            const produtos = await resposta.json();
+
+            lista.innerHTML = "";
+
+            if (produtos.length === 0) {
+                lista.textContent = "Nenhum produto cadastrado.";
+                return;
+            }
+
+            produtos.forEach(produto => {
+
+                const card = document.createElement("div");
+                card.className = "produto";
+
+                const nome = document.createElement("h3");
+                nome.textContent = produto.nome;
+
+                const preco = document.createElement("p");
+                preco.className = "preco";
+                preco.textContent = produto.preco.toLocaleString(
+                    "pt-BR",
+                    {
+                        style: "currency",
+                        currency: "BRL"
+                    }
+                );
+
+                const estoque = document.createElement("p");
+                estoque.className = "estoque";
+                estoque.textContent = produto.estoque
+                    ? "Disponível em estoque"
+                    : "Indisponível";
+
+                card.appendChild(nome);
+                card.appendChild(preco);
+                card.appendChild(estoque);
+
+                lista.appendChild(card);
+
+            });
+
+        } catch (erro) {
+
+            lista.textContent = "Não foi possível carregar os produtos.";
+
+            console.error(erro);
+
+        }
+
+    }
+
+    carregarProdutos();
+
+</script>
+</body>
+</html>
